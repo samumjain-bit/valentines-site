@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Forever Yours 💕</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  height:100vh;
+  font-family:'Poppins',sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,220,230,0.9), transparent 40%),
+    radial-gradient(circle at 80% 30%, rgba(255,180,200,0.6), transparent 45%),
+    linear-gradient(180deg,#ffd1dc,#ff9eb5,#ff6f91);
+  position:relative;
+  z-index:0;
+}
+
+/* ✨ Sparkles behind */
+.sparkle{
+  position:absolute;
+  width:4px;
+  height:4px;
+  background:white;
+  border-radius:50%;
+  opacity:0;
+  animation:sparkle 5s infinite;
+  z-index:0;
+}
+@keyframes sparkle{
+  0%,100%{opacity:0}
+  50%{opacity:.8}
+}
+
+/* ❤️ Hearts & cute emojis POP IN behind everything */
+.heart, .confettiPop {
+  position:absolute;
+  opacity:0.7;
+  animation:popSoft 1.5s ease-in-out forwards;
+  pointer-events:none;
+  z-index:0;
+}
+@keyframes popSoft{
+  0%{transform:scale(0);opacity:0;}
+  25%{transform:scale(1);opacity:0.9;}
+  60%{opacity:0.5;}
+  100%{transform:scale(0.6);opacity:0;}
+}
+
+/* Envelope */
+#envelope{
+  width:240px;height:160px;
+  background:#ff6f91;
+  border-radius:14px;
+  cursor:pointer;
+  position:relative;
+  box-shadow:0 0 30px rgba(255,100,130,.6);
+  z-index:1;
+}
+#flap{
+  position:absolute;top:0;
+  width:0;height:0;
+  border-left:120px solid transparent;
+  border-right:120px solid transparent;
+  border-top:80px solid #ff4d6d;
+  transform-origin:top;
+  transition:transform 1s ease;
+}
+#envelope.open #flap{transform:rotateX(180deg)}
+#envelope p{
+  text-align:center;color:white;
+  font-weight:600;
+  margin-top:100px;
+  z-index:1;
+}
+
+/* Cards */
+.card{
+  display:none;
+  background:rgba(255,255,255,.22);
+  backdrop-filter:blur(14px);
+  padding:28px;
+  border-radius:30px;
+  width:90%;max-width:430px;
+  text-align:center;
+  box-shadow:0 0 30px rgba(255,120,150,.35);
+  z-index:1; /* above hearts/confetti */
+}
+
+/* Buttons */
+button{
+  padding:12px 28px;
+  border-radius:30px;
+  border:none;
+  font-size:18px;
+  margin:10px;
+  cursor:pointer;
+  transition:.3s;
+  z-index:1;
+}
+#yes{background:#ff4d88;color:white}
+#no{background:#ffb3c6;position:relative}
+
+/* 💌 Letter slide-down */
+.letter{
+  color:#fff; /* bright white */
+  opacity:0.6; /* slightly transparent */
+  font-size:15px;
+  line-height:1.7;
+  text-align:left;
+  text-shadow:0 0 12px rgba(255,200,220,.6); /* subtle glow */
+  animation:slideDown 1.5s ease forwards;
+  z-index:1; /* above hearts/confetti */
+}
+@keyframes slideDown{
+  from{transform:translateY(-30px);opacity:0;}
+  to{transform:translateY(0);opacity:0.6;}
+}
+
+/* Signature */
+.signature{
+  margin-top:15px;
+  text-align:right;
+  font-weight:600;
+  color:#ff4d88;
+  text-shadow:0 0 10px rgba(255,80,120,.6);
+  z-index:1;
+}
+
+/* 📌 Date Stamp */
+.stamp{
+  margin-top:25px;
+  padding:12px 18px;
+  display:inline-block;
+  border:2px dashed rgba(255,80,120,.6);
+  border-radius:14px;
+  font-size:14px;
+  color:#ff4d88;
+  background:rgba(255,230,235,.4);
+  box-shadow:0 0 12px rgba(255,120,150,.5);
+  transform:rotate(-4deg);
+  z-index:1;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="love.mp3">
+</audio>
+
+<div id="envelope" onclick="openCard()">
+  <div id="flap"></div>
+  <p>For the one who owns my heart 💌</p>
+</div>
+
+<div id="card1" class="card">
+  <h2>Hey Pumpkin 🌸</h2>
+  <p>You walked into my life and became my favorite part of it.</p>
+  <h3>Will you be my Valentine? 💗</h3>
+  <button id="yes" onclick="yesClicked()">YES 💕</button>
+  <button id="no" onclick="noClicked()">NO 😐</button>
+  <div id="thinkGif" style="display:none">
+    <img src="think.gif" width="200">
+  </div>
+</div>
+
+<div id="card2" class="card">
+  <h2>I knew you’d say YES 💖</h2>
+  <img src="photo.jpg" width="220" style="border-radius:20px">
+  <br><br>
+  <button onclick="openLetter()">Read my letter 💌</button>
+</div>
+
+<div id="card3" class="card">
+  <h2>Forever Yours ❤️</h2>
+
+  <div class="letter">
+Hey babe😘  
+So this is completely random, me writing to you  
+But ek baat batau, writing to you or about you is my  
+Favourite thing, becaure you are the bestestestest peron in my life🧿❤️  
+
+Thank u for choosing me, Even after knowing what a mess I am😜  
+Now you're stuck with me💃💃  
+
+And sorry for all the gussa you do becaure of me  
+But teko pata h I love u even more when you're gussa, jealousy wala,  
+possessiveness wala but STILL YOU CHOOSE ME🥹  
+
+In't that AMAZZZZINGGGG💝💖  
+
+I looooooooovvveeee you  
+Mera pumpkin💋🙈
+  </div>
+
+  <div class="signature">Forever yours 💕</div>
+
+  <div class="stamp">
+    📅 14 Feb 2026 <br>
+    🍕 Pizza dates & 🛵 Activa rides <br>
+    Always us ❤️
+  </div>
+</div>
+
+<script>
+let noCount=0;
+
+function openCard(){
+  envelope.classList.add("open");
+  music.volume=.35;
+  music.play();
+
+  // Confetti emojis pop-in behind
+  for(let i=0;i<50;i++){
+    let c=document.createElement("div");
+    c.className="confettiPop";
+    c.innerHTML=["✨","💕","💖"][Math.floor(Math.random()*3)];
+    c.style.left=Math.random()*100+"vw";
+    c.style.top=Math.random()*100+"vh";
+    c.style.fontSize=(14+Math.random()*22)+"px";
+    c.style.animationDuration="1.5s";
+    c.style.animationDelay=Math.random()*0.5+"s";
+    document.body.appendChild(c);
+  }
+
+  setTimeout(()=>{
+    envelope.style.display="none";
+    card1.style.display="block";
+    startCuteEmojis();
+  },1200);
+}
+
+function startCuteEmojis(){
+  for(let i=0;i<30;i++){
+    let e=document.createElement("div");
+    e.className="confettiPop";
+    e.innerHTML=["✨","💕","💖"][Math.floor(Math.random()*3)];
+    e.style.left=Math.random()*100+"vw";
+    e.style.top=Math.random()*100+"vh";
+    e.style.fontSize=(14+Math.random()*22)+"px";
+    e.style.animationDuration="1.5s";
+    e.style.animationDelay=Math.random()*0.5+"s";
+    document.body.appendChild(e);
+  }
+}
+
+function noClicked(){
+  noCount++;
+  if(noCount===1){
+    thinkGif.style.display="block";
+  }else{
+    no.style.transform=`translate(${Math.random()*200-100}px,${Math.random()*200-100}px)`;
+    yes.style.transform="scale(1.3)";
+  }
+}
+
+function yesClicked(){
+  card1.style.display="none";
+  card2.style.display="block";
+}
+
+function openLetter(){
+  card2.style.display="none";
+  card3.style.display="block";
+
+  for(let i=0;i<40;i++){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML=Math.random()>0.5?"❤️":"💗";
+    h.style.left=Math.random()*100+"vw";
+    h.style.top=Math.random()*100+"vh";
+    h.style.fontSize=(14+Math.random()*22)+"px";
+    h.style.animationDuration="1.5s";
+    h.style.animationDelay=Math.random()*0.5+"s";
+    document.body.appendChild(h);
+  }
+}
+
+/* Sparkles behind */
+for(let i=0;i<40;i++){
+  let s=document.createElement("div");
+  s.className="sparkle";
+  s.style.left=Math.random()*100+"vw";
+  s.style.top=Math.random()*100+"vh";
+  s.style.animationDelay=Math.random()*4+"s";
+  document.body.appendChild(s);
+}
+</script>
+
+</body>
+</html>
